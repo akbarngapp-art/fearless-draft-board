@@ -14,18 +14,18 @@
 
   // Standard pro draft order: 6 bans, 6 picks, 4 bans, 4 picks.
   var DRAFT_ORDER = [
-    { type: "ban", side: "blue" }, { type: "ban", side: "red" },
-    { type: "ban", side: "blue" }, { type: "ban", side: "red" },
-    { type: "ban", side: "blue" }, { type: "ban", side: "red" },
-    { type: "pick", side: "blue" },
-    { type: "pick", side: "red" }, { type: "pick", side: "red" },
-    { type: "pick", side: "blue" }, { type: "pick", side: "blue" },
-    { type: "pick", side: "red" },
-    { type: "ban", side: "red" }, { type: "ban", side: "blue" },
-    { type: "ban", side: "red" }, { type: "ban", side: "blue" },
-    { type: "pick", side: "red" },
-    { type: "pick", side: "blue" }, { type: "pick", side: "blue" },
-    { type: "pick", side: "red" }
+    {type: "ban", side: "blue"}, {type: "ban", side: "red"},
+    {type: "ban", side: "blue"}, {type: "ban", side: "red"},
+    {type: "ban", side: "blue"}, {type: "ban", side: "red"},
+    {type: "pick", side: "blue"},
+    {type: "pick", side: "red"}, {type: "pick", side: "red"},
+    {type: "pick", side: "blue"}, {type: "pick", side: "blue"},
+    {type: "pick", side: "red"},
+    {type: "ban", side: "red"}, {type: "ban", side: "blue"},
+    {type: "ban", side: "red"}, {type: "ban", side: "blue"},
+    {type: "pick", side: "red"},
+    {type: "pick", side: "blue"}, {type: "pick", side: "blue"},
+    {type: "pick", side: "red"}
   ];
 
   function phaseLabel(stepIndex) {
@@ -56,7 +56,7 @@
   }
 
   function maxGames(series) {
-    return { BO1: 1, BO3: 3, BO5: 5 }[series.format] || 3;
+    return {BO1: 1, BO3: 3, BO5: 5}[series.format] || 3;
   }
 
   function currentGame(series) {
@@ -78,7 +78,9 @@
   /** Champions already used (picked or banned) in the in-progress game. */
   function usedThisGame(series) {
     var used = {};
-    currentGame(series).actions.forEach(function (a) { used[a.championId] = a.type; });
+    currentGame(series).actions.forEach(function (a) {
+      used[a.championId] = a.type;
+    });
     return used;
   }
 
@@ -89,10 +91,10 @@
   }
 
   function isLegal(series, championId) {
-    if (!currentStep(series)) return { ok: false, reason: "draft-complete" };
-    if (fearlessLocked(series)[championId]) return { ok: false, reason: "fearless-locked" };
-    if (usedThisGame(series)[championId]) return { ok: false, reason: "already-used" };
-    return { ok: true };
+    if (!currentStep(series)) return {ok: false, reason: "draft-complete"};
+    if (fearlessLocked(series)[championId]) return {ok: false, reason: "fearless-locked"};
+    if (usedThisGame(series)[championId]) return {ok: false, reason: "already-used"};
+    return {ok: true};
   }
 
   function applyAction(series, championId) {
@@ -110,13 +112,21 @@
   }
 
   function picksOf(game, side) {
-    return game.actions.filter(function (a) { return a.type === "pick" && a.side === side; })
-      .map(function (a) { return a.championId; });
+    return game.actions.filter(function (a) {
+      return a.type === "pick" && a.side === side;
+    })
+        .map(function (a) {
+          return a.championId;
+        });
   }
 
   function bansOf(game, side) {
-    return game.actions.filter(function (a) { return a.type === "ban" && a.side === side; })
-      .map(function (a) { return a.championId; });
+    return game.actions.filter(function (a) {
+      return a.type === "ban" && a.side === side;
+    })
+        .map(function (a) {
+          return a.championId;
+        });
   }
 
   function isGameComplete(game) {
@@ -137,18 +147,20 @@
     series.games.forEach(function (g) {
       var seen = {};
       g.actions.forEach(function (a) {
-        if (!stats[a.championId]) stats[a.championId] = { picks: 0, bans: 0, games: 0 };
+        if (!stats[a.championId]) stats[a.championId] = {picks: 0, bans: 0, games: 0};
         if (a.type === "pick") stats[a.championId].picks += 1; else stats[a.championId].bans += 1;
         seen[a.championId] = true;
       });
-      Object.keys(seen).forEach(function (id) { stats[id].games += 1; });
+      Object.keys(seen).forEach(function (id) {
+        stats[id].games += 1;
+      });
     });
     return stats;
   }
 
   /** Series score from recorded game winners. */
   function seriesScore(series) {
-    var score = { blue: 0, red: 0 };
+    var score = {blue: 0, red: 0};
     series.games.forEach(function (g) {
       if (g.winner === "blue") score.blue += 1;
       if (g.winner === "red") score.red += 1;

@@ -13,7 +13,7 @@ assert.equal(E.DRAFT_ORDER.filter((s) => s.type === "pick").length, 10);
 
 // Play a complete game with 20 distinct champions.
 const series = E.createSeries("Cloud9", "Team Liquid", "BO3");
-const champs = Array.from({ length: 60 }, (_, i) => "Champ" + i);
+const champs = Array.from({length: 60}, (_, i) => "Champ" + i);
 for (let i = 0; i < 20; i++) E.applyAction(series, champs[i]);
 assert.equal(E.isGameComplete(E.currentGame(series)), true);
 assert.equal(E.currentStep(series), null);
@@ -40,7 +40,7 @@ assert.equal(E.isLegal(series, "FreshPick").ok, true);
 const stats = E.seriesStats(series);
 assert.equal(stats[game1Picks[0]].picks, 1);
 assert.equal(stats[game1Bans[0]].bans, 1);
-assert.deepEqual(E.seriesScore(series), { blue: 1, red: 0 });
+assert.deepEqual(E.seriesScore(series), {blue: 1, red: 0});
 assert.equal(E.seriesWinner(series), null); // BO3 needs 2 wins
 
 console.log("engine.test.js: all checks passed");

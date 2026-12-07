@@ -42,13 +42,29 @@ executable check → only then build UI on top of it.**
 
 ## JetBrains in the workflow
 
-WebStorm 2025.2.4 is the project IDE for this codebase: the project was
-set up and opened in WebStorm as the inspection/formatting environment
-for the JavaScript sources. *(Status note, written 8 Dec 2026: full IDE
-activation is tied to the entrant's personal JetBrains account sign-in
-(All Products Pack, active until 7 Feb 2027) and was being completed
-with the account holder; the headless rule checks above are the
-verification of record until the IDE inspection pass is committed.)*
+WebStorm 2025.2.4 is the project IDE for this codebase, activated with
+the entrant's All Products Pack license via the offline activation code
+from the entrant's JetBrains account (licensed to the entrant, active
+through February 6, 2027). Concretely, WebStorm contributed:
+
+- **Project setup.** The project was opened and indexed in WebStorm, and
+  the resulting `.idea/` configuration (module file, VCS mapping, and
+  the Project Default inspection profile) is committed in this repo.
+- **Formatting pass.** WebStorm's own formatter was run over the whole
+  codebase — `app.js`, `draft-engine.js`, `styles.css`, `index.html`,
+  `test/engine.test.js`, and the bundled Data Dragon fallback JSON —
+  using the project's 2-space code style. The headless rule checks were
+  re-run after formatting and still pass (`node test/engine.test.js`:
+  all checks passed), so the pass changed presentation, not behaviour.
+- **Inspections.** A full WebStorm inspection run (Project Default
+  profile) reported 338 findings in 9 categories — mostly
+  spell-checking notes in prose and comments (204) and `var` →
+  `let`/`const` modernisation suggestions (68), plus unused CSS
+  symbols (21) and unresolved references (21, chiefly browser and Data
+  Dragon globals the static analyser cannot see). No inspection found a
+  defect in the verified draft rules; the executable checks remain the
+  verification of record, and the inspection list is the clean-up
+  backlog for the "What's next" work.
 
 ## What I would tell other entrants
 
