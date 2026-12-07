@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fearless Draft Board — LoL Macro Scouting & Draft Management</title>
+<meta name="description" content="A Fearless Draft organizer and macro scouting board for professional League of Legends coaching staffs. Built for the Cloud9 x JetBrains Sky's the Limit Hackathon 2026.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☁️</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">FDB</div>
+    <div>
+      <h1>Fearless Draft Board</h1>
+      <p class="tagline">LoL Macro Scouting &amp; Draft Management — Category 2 · Cloud9 × JetBrains</p>
+    </div>
+  </div>
+  <div class="series-controls">
+    <label>Format
+      <select id="formatSelect">
+        <option value="BO1">BO1</option>
+        <option value="BO3" selected>BO3</option>
+        <option value="BO5">BO5</option>
+      </select>
+    </label>
+    <button id="exportBtn" class="btn ghost" title="Download the whole series as JSON">⬇ Export</button>
+    <label class="btn ghost file-btn" title="Load a series JSON file">⬆ Import
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </label>
+    <button id="resetSeriesBtn" class="btn danger-ghost">Reset series</button>
+  </div>
+</header>
+
+<section class="scoreboard">
+  <div class="team-name blue-side">
+    <span class="side-dot blue"></span>
+    <input id="teamBlueInput" type="text" value="Blue Team" maxlength="24" aria-label="Blue team name">
+  </div>
+  <div class="score" id="scoreDisplay">0 — 0</div>
+  <div class="team-name red-side">
+    <input id="teamRedInput" type="text" value="Red Team" maxlength="24" aria-label="Red team name">
+    <span class="side-dot red"></span>
+  </div>
+</section>
+
+<section class="phase-bar">
+  <div id="phaseLabel" class="phase-label">Ban Phase 1</div>
+  <div id="turnLabel" class="turn-label">Game 1 · Blue to ban</div>
+  <div class="timer-wrap">
+    <div id="timerDisplay" class="timer">0:30</div>
+    <button id="timerToggle" class="btn ghost small">Pause</button>
+  </div>
+</section>
+
+<main class="layout">
+  <!-- BLUE -->
+  <aside class="side-panel blue-panel">
+    <h2 id="bluePanelTitle">Blue</h2>
+    <h3>Picks</h3>
+    <div id="bluePicks" class="slots picks"></div>
+    <h3>Bans</h3>
+    <div id="blueBans" class="slots bans"></div>
+  </aside>
+
+  <!-- CENTER: champion pool -->
+  <section class="pool-panel">
+    <div class="pool-tools">
+      <input id="searchInput" type="search" placeholder="Search champions…" aria-label="Search champions">
+      <div id="roleFilters" class="role-filters"></div>
+    </div>
+    <div class="lockin-bar">
+      <div id="selectedInfo" class="selected-info">Select a champion, then lock it in.</div>
+      <button id="lockInBtn" class="btn primary" disabled>Lock In</button>
+      <button id="undoBtn" class="btn ghost">Undo</button>
+    </div>
+    <div id="championGrid" class="champion-grid" aria-live="polite"></div>
+    <p id="dataSourceNote" class="data-note">Loading champion data…</p>
+  </section>
+
+  <!-- RED -->
+  <aside class="side-panel red-panel">
+    <h2 id="redPanelTitle">Red</h2>
+    <h3>Picks</h3>
+    <div id="redPicks" class="slots picks"></div>
+    <h3>Bans</h3>
+    <div id="redBans" class="slots bans"></div>
+  </aside>
+
+  <!-- SCOUTING -->
+  <aside class="scout-panel">
+    <h2>Scouting</h2>
+
+    <div id="gameCompleteBox" class="complete-box hidden">
+      <h3>Draft complete</h3>
+      <p>Record the winner, add notes, then start the next game. Picks from this game become Fearless-locked.</p>
+      <div class="winner-row">
+        <button id="winnerBlueBtn" class="btn blue-btn">Blue won</button>
+        <button id="winnerRedBtn" class="btn red-btn">Red won</button>
+      </div>
+      <textarea id="gameNotes" rows="3" placeholder="Game notes: early game plan, key macro calls, draft read…"></textarea>
+      <div class="complete-actions">
+        <button id="swapSidesBtn" class="btn ghost small">Swap sides next game</button>
+        <button id="nextGameBtn" class="btn primary">Start next game →</button>
+      </div>
+    </div>
+
+    <h3>🔒 Fearless-locked <span class="hint">(picked in earlier games)</span></h3>
+    <div id="lockedList" class="locked-list"><p class="empty">None yet — finish a game to lock its picks.</p></div>
+
+    <h3>📊 Most contested this series</h3>
+    <table class="stats-table">
+      <thead><tr><th>Champion</th><th>P</th><th>B</th><th>Total</th></tr></thead>
+      <tbody id="contestedBody"><tr><td colspan="4" class="empty">No actions yet.</td></tr></tbody>
+    </table>
+
+    <h3>⚡ Available power picks</h3>
+    <div id="powerPicks" class="power-picks"><p class="empty">Contested champions that are still draftable will appear here.</p></div>
+
+    <h3>🗂 Series history</h3>
+    <div id="historyList" class="history-list"><p class="empty">No completed games yet.</p></div>
+  </aside>
+</main>
+
+<footer class="footer">
+  <p>Fearless Draft Board · Built with WebStorm &amp; JetBrains AI tooling for the Cloud9 × JetBrains “Sky’s the Limit” Hackathon 2026.
+  Champion data &amp; icons: Riot Games Data Dragon (public CDN). Not affiliated with Riot Games or Cloud9.</p>
+</footer>
+
+<script src="draft-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
